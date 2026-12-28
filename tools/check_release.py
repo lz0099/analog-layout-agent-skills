@@ -12,11 +12,13 @@ ROOT_FILES = {
     ".gitignore",
     "LICENSE",
     "README.md",
+    "README.en.md",
     "THIRD_PARTY.md",
     ".github/workflows/checks.yml",
     "tools/check_release.py",
     "tests/test_workflow.py",
 }
+BINARY_FILES = {"docs/demo-fx.gif", "docs/demo-fz.gif"}
 RELEASE_FILES = (
     ROOT_FILES
     | {f"{skill}/SKILL.md" for skill in SKILLS}
@@ -28,6 +30,8 @@ RELEASE_FILES = (
         "fz/scripts/compare.py",
         "fz/scripts/pex.py",
         "fz/scripts/pn_extract.py",
+        "docs/demo-fx.gif",
+        "docs/demo-fz.gif",
         "eda-readonly/references/tools.md",
         "eda-readonly/scripts/eda_find.py",
         "eda-readonly/scripts/image_focus.py",
@@ -62,6 +66,14 @@ def inspect(root):
             continue
         if name not in RELEASE_FILES:
             errors.append(f"unlisted release path: {name}")
+            continue
+        if name in BINARY_FILES:
+            data = path.read_bytes()
+            if not data.startswith((b"GIF87a", b"GIF89a")):
+                errors.append(f"unexpected binary asset: {name}")
+            if len(data) > 8 * 1024 * 1024:
+                errors.append(f"binary asset too large: {name}")
+            files[name] = ""
             continue
         content = path.read_text(encoding="utf-8")
         files[name] = content
@@ -116,6 +128,8 @@ def inspect(root):
     for name in files:
         if ("/scripts/" in name or "/references/" in name) and name not in links:
             errors.append(f"not linked from documentation: {name}")
+        if name in BINARY_FILES and name not in links:
+            errors.append(f"binary asset not linked from documentation: {name}")
     if errors:
         raise ValueError("\n".join(errors))
     return {
