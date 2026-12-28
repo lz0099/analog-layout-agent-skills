@@ -1,10 +1,22 @@
 # analog-layout-skills · 模拟版图学习工作流
 
+[English](README.en.md) | 中文
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release checks](https://github.com/lz0099/analog-layout-agent-skills/actions/workflows/checks.yml/badge.svg)](https://github.com/lz0099/analog-layout-agent-skills/actions/workflows/checks.yml) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+
 本技能包根据作者的个人版图学习经验整理，使用 AI 辅助生成和修订技能说明、脚本与合成示例。技术内容仅供学习参考，不能作为流片签核依据。
 
 画版图前，先从原理图找出必须匹配、靠近或隔离的器件与模块。画完并自行提取寄生参数（PEX）后，再用同一测试台比较原理图前仿和版图后仿。
 
 **让 AI 使用本技能包时，请在请求中明确写「使用/fx」或「使用/fz」。** 这是本工作流的调用约定。不同客户端识别技能的方式可能不同，必要时先在客户端选择同名技能。
+
+## 演示（合成数据）
+
+下面两个 GIF 使用仓库内的合成案例，不含真实设计数据；查看演示不需要 Cadence 或 EDA 环境。`/fz` 演示中的 `before.csv`、`after.csv` 内容见[缓冲器延迟示例](fz/references/example.md)。
+
+![使用 /fx 分析合成采样保持单元](docs/demo-fx.gif)
+
+![使用 /fz 对比合成缓冲器前后仿](docs/demo-fz.gif)
 
 | 阶段 | 可以直接发给 AI 的示例 | 交付 |
 | --- | --- | --- |
